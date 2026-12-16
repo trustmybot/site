@@ -22,10 +22,14 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>
+  // Sized like the pinned stage: the small viewport height stays put while a phone's toolbars hide and show.
+  const viewportProbe = document.createElement('div');
+  viewportProbe.style.cssText = 'position: fixed; inset: 0 0 auto; height: 100vh; height: 100svh; visibility: hidden; pointer-events: none';
+  document.documentElement.append(viewportProbe);
   // The zoom scene needs this much height; shorter screens keep the plain column.
-  const sceneFits = matchMedia('(min-height: 600px)');
+  const sceneFits = () => viewportProbe.offsetHeight >= 600;
   document.documentElement.classList.add('js');
-  document.documentElement.classList.toggle('scene', sceneFits.matches);
+  document.documentElement.classList.toggle('scene', sceneFits());
 </script>
 <link rel="stylesheet" href="style.css">
 <script defer src="vendor/gsap.min.js"></script>

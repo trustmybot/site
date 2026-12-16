@@ -16,7 +16,10 @@
   const find = selector => document.querySelector(selector);
   const findAll = selector => [...document.querySelectorAll(selector)];
 
+  const root = document.documentElement;
+  const nav = find('nav');
   const story = find('#story');
+  const laterSections = findAll('main > section:not(#story)');
   const camera = find('.camera');
   const laptop = find('.laptop');
   const dashboard = find('.dashboard');
@@ -50,15 +53,21 @@
     element.style.pointerEvents = opacity > .02 ? 'auto' : 'none';
   }
 
-  function draw() {
-    const { progress } = scroll;
+  function shotsAt(progress) {
     const current = shots.findLastIndex(shot => progress >= shot.hold[0]);
     const next = Math.min(current + 1, lastShot);
+    const restEnd = shots[current].hold[1];
+    const travelled = current === next ? 0 : clamp((progress - restEnd) / (shots[next].hold[0] - restEnd));
+    return { current, next, travelled, captioned: travelled < .5 ? current : next };
+  }
+
+  function draw() {
+    const { progress } = scroll;
+    const { current, next, captioned, ...shot } = shotsAt(progress);
     const from = shots[current];
     const to = shots[next];
 
-    let travelled = current === next ? 0 : clamp((progress - from.hold[1]) / (to.hold[0] - from.hold[1]));
-    if (reducedMotion.matches) travelled = Math.round(travelled);
+    const travelled = reducedMotion.matches ? Math.round(shot.travelled) : shot.travelled;
     const eased = smoothstep(travelled);
     const presence = index => index === current ? 1 - eased : index === next ? eased : 0;
 
@@ -78,16 +87,17 @@
     }
     laptop.style.opacity = 1 - .88 * clamp(verdictPresence);
 
-    const captioned = travelled < .5 ? current : next;
     const captionOpacity = clamp(Math.abs(travelled - .5) * 5);
     captions.forEach((caption, index) => show(caption, index === captioned ? captionOpacity : 0));
     scrollHint.style.opacity = progress < .02 ? 1 : 0;
   }
 
   const scrollRange = () => story.offsetHeight - innerHeight;
+  const storyProgress = () => clamp(-story.getBoundingClientRect().top / scrollRange());
+  const scrollAt = progress => story.offsetTop + progress * scrollRange();
 
   function followScroll() {
-    scroll.progress = clamp(-story.getBoundingClientRect().top / scrollRange());
+    scroll.progress = storyProgress();
     draw();
   }
 
@@ -146,13 +156,56 @@
     };
   }
 
+  const hasScene = () => root.classList.contains('scene');
+
+  function captionInColumn() {
+    const index = captions.findLastIndex(caption => {
+      const { top, height } = caption.getBoundingClientRect();
+      return top <= nav.offsetHeight + height / 2;
+    });
+    return Math.max(0, index);
+  }
+
+  // The reader's place in terms both layouts share: a caption of the story, or a share of a later section.
+  function readPlace() {
+    // The section at the top of the window, except that the first one counts once it fills half of it: by then
+    // the story's pinned stage is scrolling away.
+    const section = laterSections.findLast(({ offsetTop }, index) => offsetTop - scrollY <= (index ? 0 : innerHeight / 2));
+    if (!section) return { caption: hasScene() ? shotsAt(storyProgress()).captioned : captionInColumn() };
+    const passed = scrollY - section.offsetTop;
+    return { section, share: passed / (passed < 0 ? innerHeight : section.offsetHeight) };
+  }
+
+  function scrollOfPlace({ caption, section, share }) {
+    if (section) return section.offsetTop + share * (share < 0 ? innerHeight : section.offsetHeight);
+    if (caption === 0) return story.offsetTop;
+    if (hasScene()) return scrollAt(mix(...shots[caption].hold, .5));
+    return captions[caption].getBoundingClientRect().top + scrollY - nav.offsetHeight;
+  }
+
   let stopScene = null;
+  let place = null;
+  let restoredScroll = null;
 
   function applyLayout() {
     stopScene?.();
-    document.documentElement.classList.toggle('scene', sceneFits.matches);
-    stopScene = sceneFits.matches ? startScene() : null;
+    root.classList.toggle('scene', sceneFits());
+    if (place) {
+      scrollTo(0, scrollOfPlace(place));
+      restoredScroll = scrollY;
+    }
+    stopScene = hasScene() ? startScene() : null;
     if (hasGsap) ScrollTrigger.refresh();
+  }
+
+  // The place is noted as the reader scrolls, because a rotation has already moved the page by the time it is
+  // reported. It is kept after a switch until they scroll, so turning back returns them to where they were.
+  function trackReader() {
+    if (sceneFits() !== hasScene()) applyLayout();
+    else if (scrollY !== restoredScroll) {
+      place = readPlace();
+      restoredScroll = null;
+    }
   }
 
   if (hasGsap) {
@@ -160,10 +213,12 @@
     revealProof();
   }
   applyLayout();
-  sceneFits.addEventListener('change', applyLayout);
+  trackReader();
+  addEventListener('scroll', trackReader, { passive: true });
+  new ResizeObserver(trackReader).observe(viewportProbe);
 
   captions.forEach((caption, index) => caption.addEventListener('focusin', () => {
-    if (caption.style.pointerEvents === 'none') scrollTo(0, story.offsetTop + shots[index].hold[0] * scrollRange());
+    if (caption.style.pointerEvents === 'none') scrollTo(0, scrollAt(shots[index].hold[0]));
   }));
 
   const osButtons = findAll('.os-switch button');
