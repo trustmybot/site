@@ -54,7 +54,7 @@
   }
 
   function shotsAt(progress) {
-    const current = shots.findLastIndex(shot => progress >= shot.hold[0]);
+    const current = shots.map(shot => progress >= shot.hold[0]).lastIndexOf(true);
     const next = Math.min(current + 1, lastShot);
     const restEnd = shots[current].hold[1];
     const travelled = current === next ? 0 : clamp((progress - restEnd) / (shots[next].hold[0] - restEnd));
@@ -159,10 +159,10 @@
   const hasScene = () => root.classList.contains('scene');
 
   function captionInColumn() {
-    const index = captions.findLastIndex(caption => {
+    const index = captions.map(caption => {
       const { top, height } = caption.getBoundingClientRect();
       return top <= nav.offsetHeight + height / 2;
-    });
+    }).lastIndexOf(true);
     return Math.max(0, index);
   }
 
@@ -170,7 +170,7 @@
   function readPlace() {
     // The section at the top of the window, except that the first one counts once it fills half of it: by then
     // the story's pinned stage is scrolling away.
-    const section = laterSections.findLast(({ offsetTop }, index) => offsetTop - scrollY <= (index ? 0 : innerHeight / 2));
+    const section = laterSections.filter(({ offsetTop }, index) => offsetTop - scrollY <= (index ? 0 : innerHeight / 2)).pop();
     if (!section) return { caption: hasScene() ? shotsAt(storyProgress()).captioned : captionInColumn() };
     const passed = scrollY - section.offsetTop;
     return { section, share: passed / (passed < 0 ? innerHeight : section.offsetHeight) };

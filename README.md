@@ -12,8 +12,9 @@ The page opens on a laptop. Scrolling moves the camera into a real task on tmb's
 | `vendor/` | GSAP 3.13.0 and its ScrollTrigger plugin, unmodified from the `gsap` npm package |
 | `fonts/` | Inter variable, latin subset, from the `@fontsource-variable/inter` npm package, with its OFL licence |
 | `images/dashboard-task.webp` | The dashboard screenshot on the laptop, with a local folder path removed |
+| `images/trustmybot-mark-light.svg`, `images/trustmybot-mark-dark.svg` | The logo in the navigation of both pages, one file per theme |
 | `og.png` | 1200x630 link preview: the page's headline and laptop |
-| `favicon.svg` | Site icon, the same mark as in the navigation |
+| `favicon.svg` | Site icon: the same logo in one file, light by default and dark where the browser supports a theme inside an SVG icon |
 | `404.html` | Page served for unknown paths |
 | `robots.txt`, `sitemap.xml` | Crawler hints |
 | `CNAME` | Custom domain for GitHub Pages |
@@ -33,5 +34,6 @@ Fonts are the system's first; Inter loads only where there is no Apple system fo
 
 ## Updating
 
-- Change `og.png` when the headline or the laptop changes: it is a 1200x630 render of the page's first screen.
+- The logo comes from [trustmybot/tmb-brand](https://github.com/trustmybot/tmb-brand), folder `logo/`. The two files in `images/` are unmodified copies; `favicon.svg` is the light one plus a style with the dark one's colours. When the logo changes there, update all three here, then `og.png`.
+- Change `og.png` when the headline, the logo, the accent colour or the laptop changes: it is a 1200x630 render of the page's first screen, with only the logo, the headline and an enlarged laptop left in.
 - Set `lastmod` in `sitemap.xml` when the copy changes.

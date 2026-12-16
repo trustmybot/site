@@ -74,7 +74,7 @@
 <body>
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="logo" href="#story"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1d1d1f"/><path d="M8 8h16v4h-6v14h-4V12H8z" fill="#ff7a33"/></svg>TrustMyBot</a>
+    <a class="logo" href="#story"><picture><source srcset="images/trustmybot-mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="images/trustmybot-mark-light.svg" width="30" height="30" alt=""></picture>TrustMyBot</a>
     <a class="wide-only" href="#problems">Why tmb</a>
     <a class="wide-only" href="#proof">Research</a>
     <a class="wide-only" href="https://github.com/trustmybot/tmb">GitHub</a>
@@ -210,11 +210,11 @@
         </div>
         <div class="command chosen" data-os="unix">
           <p class="command-os">macOS and Linux</p>
-          <pre>curl -fsSL https://github.com/trustmybot/tmb-releases/releases/download/dev/install.sh | TMB_CHANNEL=dev sh</pre>
+          <pre>curl -fsSL https://github.com/<wbr>trustmybot/<wbr>tmb-releases/<wbr>releases/<wbr>download/<wbr>dev/<wbr>install.sh | TMB_CHANNEL=dev sh</pre>
         </div>
         <div class="command" data-os="windows">
           <p class="command-os">Windows, in PowerShell</p>
-          <pre>$env:TMB_CHANNEL = 'dev'; irm https://github.com/trustmybot/tmb-releases/releases/download/dev/install.ps1 | iex</pre>
+          <pre>$env:TMB_CHANNEL = 'dev'; irm https://github.com/<wbr>trustmybot/<wbr>tmb-releases/<wbr>releases/<wbr>download/<wbr>dev/<wbr>install.ps1 | iex</pre>
         </div>
         <button type="button" class="btn" id="copy" aria-live="polite">Copy command</button>
         <p>Then, inside your project:</p>

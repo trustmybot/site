@@ -13,9 +13,9 @@
   --ink: light-dark(#1d1d1f, #f5f5f7);
   --ink-soft: light-dark(#62626a, #a1a1a8);
   --surface: light-dark(#f2f2f5, #1a1a1d);
-  --action: #c2410c;
-  --action-hover: #9a3412;
-  --highlight: #ff7a33;
+  --action: #0f766e;
+  --action-hover: #115e59;
+  --highlight: #2dd4bf;
   --nav-height: 52px;
 }
 
@@ -84,6 +84,7 @@ nav .wrap { display: flex; align-items: center; gap: 24px; height: var(--nav-hei
 nav a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
 nav a:hover { text-decoration: underline; }
 nav .logo { gap: 9px; margin-right: auto; font-size: 17px; font-weight: 650; }
+nav .logo img { display: block; }
 nav .btn { min-height: 34px; padding: 0 15px; font-size: 14px; }
 nav .btn:hover { text-decoration: none; }
 
