@@ -3,26 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TrustMyBot — Multi-agent harness for Claude Code</title>
-<meta name="description" content="TrustMyBot (TMB) is a free, open-source plugin for Claude Code. One agent plans, one builds, and a separate reviewer signs off before anything is pushed.">
+<title>TrustMyBot: Coding agents you can trust with real work</title>
+<meta name="description" content="tmb works beside Claude Code. It plans, checks and reviews every change its agents make. Free, on your Claude subscription, with no API key. macOS, Windows and Linux.">
 <link rel="canonical" href="https://trustmy.bot/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="TrustMyBot">
 <meta property="og:url" content="https://trustmy.bot/">
-<meta property="og:title" content="TrustMyBot: Trust my bot like my bro">
-<meta property="og:description" content="One agent plans, one builds, a separate reviewer signs off before anything is pushed. Memory survives restarts. MIT, free forever.">
+<meta property="og:title" content="Coding agents you can trust with real work">
+<meta property="og:description" content="tmb works beside Claude Code. It plans, checks and reviews every change its agents make. Free, on your Claude subscription, with no API key.">
 <meta property="og:image" content="https://trustmy.bot/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The headline “Coding agents you can trust with real work” above a laptop showing the tmb dashboard.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="dark light">
+<meta name="twitter:title" content="Coding agents you can trust with real work">
+<meta name="twitter:description" content="tmb works beside Claude Code. It plans, checks and reviews every change its agents make.">
+<meta name="twitter:image" content="https://trustmy.bot/og.png">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>
-try {
-  var storedTheme = localStorage.getItem('theme');
-  if (storedTheme === 'light' || storedTheme === 'dark') document.documentElement.setAttribute('data-theme', storedTheme);
-} catch (e) {}
-</script>
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="style.css">
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script defer src="main.js" onerror="document.documentElement.classList.remove('js')"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -31,13 +34,13 @@ try {
       "@type": "SoftwareApplication",
       "@id": "https://trustmy.bot/#app",
       "name": "TrustMyBot",
-      "alternateName": "TMB",
-      "description": "TrustMyBot (TMB) is a free, open-source plugin for Claude Code. One agent plans, one builds, and a separate reviewer signs off before anything is pushed.",
+      "alternateName": "tmb",
+      "description": "tmb works beside Claude Code. It plans, checks and reviews every change its agents make. Early, before version 1.0.",
       "applicationCategory": "DeveloperApplication",
-      "applicationSubCategory": "Claude Code plugin",
-      "operatingSystem": "macOS, Linux, Windows (WSL 2)",
-      "license": "https://opensource.org/licenses/MIT",
+      "operatingSystem": "macOS, Windows, Linux",
+      "license": "https://github.com/trustmybot/tmb/blob/main/LICENSE.md",
       "url": "https://trustmy.bot/",
+      "image": "https://trustmy.bot/og.png",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -50,9 +53,9 @@ try {
     },
     {
       "@type": "SoftwareSourceCode",
-      "name": "TrustMyBot",
+      "name": "tmb",
       "codeRepository": "https://github.com/trustmybot/tmb",
-      "license": "https://opensource.org/licenses/MIT",
+      "license": "https://github.com/trustmybot/tmb/blob/main/LICENSE.md",
       "targetProduct": { "@id": "https://trustmy.bot/#app" }
     }
   ]
@@ -60,87 +63,165 @@ try {
 </script>
 </head>
 <body>
-<main>
-  <header class="hero">
-    <h1><span class="accent">Trust My Bot</span> Like My Bro</h1>
-    <img id="hero-img" src="hero-auto.svg" width="1080" height="1150" alt="Animated diagram: you hand an idea to bro, two swe agents build it, and code-reviewer approves the work before it is pushed to GitHub.">
-    <p class="actions">
-      <a class="btn primary" id="install-btn" href="#install">Install in Claude Code</a>
-      <a class="btn secondary" href="https://github.com/trustmybot/tmb">View source on GitHub</a>
-    </p>
-  </header>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#story"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1d1d1f"/><path d="M8 8h16v4h-6v14h-4V12H8z" fill="#ff7a33"/></svg>TrustMyBot</a>
+    <a class="wide-only" href="#problems">Why tmb</a>
+    <a class="wide-only" href="#proof">Research</a>
+    <a class="wide-only" href="https://github.com/trustmybot/tmb">GitHub</a>
+    <a class="btn" href="#install">Install</a>
+  </div>
+</nav>
 
-  <section id="install">
-    <h2>Install</h2>
-    <p class="hint">In your project:</p>
-    <pre><code id="install-cmds">claude plugin marketplace add trustmybot/marketplace --scope project
-claude plugin install tmb@trustmybot --scope project</code></pre>
-    <p class="hint">To update to the newest release:</p>
-    <pre><code>claude plugin marketplace update trustmybot
-claude plugin update tmb@trustmybot --scope project</code></pre>
-    <p class="hint">After installing or updating, fully quit and relaunch Claude Code. After a first install, run <code>/tmb:onboard</code> in your project.</p>
+<main>
+  <section id="story" aria-label="How tmb caught a real mistake">
+    <div class="stage">
+      <div class="caption">
+        <h1>Coding agents you can trust with real work</h1>
+        <p>tmb works beside Claude Code. It plans, checks and reviews every change its agents make.</p>
+      </div>
+      <div class="camera">
+        <div class="laptop">
+          <div class="laptop-base"></div>
+          <div class="laptop-lid">
+            <div class="screen">
+              <div class="dashboard">
+                <img src="images/dashboard-task.webp" width="1280" height="1696" alt="The tmb dashboard showing the task “Trim the planner role back under its size budget”: its spec, and seven check runs that all passed.">
+                <span class="marker"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="caption">
+        <p class="big">Let’s look inside a real change</p>
+        <p>tmb’s agents made this one to tmb itself. This is tmb’s own dashboard.</p>
+      </div>
+      <div class="caption">
+        <p class="big">The job: shorten the planner’s instructions</p>
+        <p>An agent did the work and the task was marked done.</p>
+      </div>
+      <div class="caption">
+        <p class="big">The plan: move rules, never drop one</p>
+        <p>Every task starts from a written spec like this.</p>
+      </div>
+      <div class="caption">
+        <p class="big">All seven checks passed</p>
+        <p>It would be easy to stop here and merge.</p>
+      </div>
+      <div class="caption">
+        <p class="big">It was still wrong</p>
+        <p>A separate reviewer, which didn’t write the change, compared it with the plan.</p>
+      </div>
+      <div class="verdict failed">
+        <b>Review failed</b>
+        <p>“The rule to answer in the Human’s language is gone, and it was not moved anywhere.”</p>
+        <p>Someone who writes in Chinese could have been answered in English.</p>
+        <small>The reviewer, on commit a20c999</small>
+      </div>
+      <div class="caption">
+        <p class="big">Fixed, reviewed again, passed</p>
+        <p>The second verdict came 91 seconds after the first. <a href="https://github.com/trustmybot/tmb/pull/745">See the merged pull request</a></p>
+      </div>
+      <div class="verdict passed">
+        <b>Review passed</b>
+        <p>The rule is back: “Answer first, in the Human’s language.”</p>
+        <small>The reviewer, on commit eaf6ea3</small>
+      </div>
+      <p class="scroll-hint" aria-hidden="true">Scroll to look closer</p>
+    </div>
+  </section>
+
+  <section class="section wrap" id="problems">
+    <h2>Agents are fast. Trusting them is the hard part.</h2>
+    <div class="tiles">
+      <div class="tile">
+        <p class="problem">It says “done”, and it’s broken</p>
+        <h3>Your own checks decide</h3>
+        <p>A task can’t close until your project’s checks pass. Then a reviewer that didn’t write the code judges it.</p>
+      </div>
+      <div class="tile">
+        <p class="problem">It forgets what you decided</p>
+        <h3>Every decision is kept</h3>
+        <p>Decisions, tasks and reviews stay on record on your machine. A new session picks up where the last one stopped.</p>
+      </div>
+      <div class="tile">
+        <p class="problem">It wanders off the task</p>
+        <h3>Every task has a spec</h3>
+        <p>It names the files in scope, and tmb flags anything changed outside them.</p>
+      </div>
+      <div class="tile">
+        <p class="problem">You can’t tell what it did</p>
+        <h3>One trail, request to merge</h3>
+        <p>See what was asked, what was checked and what the reviewer said.</p>
+      </div>
+      <div class="tile">
+        <p class="problem">It burns through tokens</p>
+        <h3>Less reading, cheaper workers</h3>
+        <p>A map of your code points agents to what they need.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section proof" id="proof">
+    <div class="wrap">
+      <p class="number">45%</p>
+      <p class="big">of wrong patches got past the best AI reviewer setting we tested</p>
+      <p>Those patches had already passed the benchmark’s tests. So tmb never relies on one gate: your project’s checks run first, a separate reviewer judges the change, and you decide what merges.</p>
+      <p><a href="https://arxiv.org/abs/2611.33639">Read the study</a></p>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>Made for people who ship with Claude Code</h2>
+    <div class="audiences">
+      <div>
+        <h3>You use it every day</h3>
+        <p>Hand over bigger tasks without checking every line yourself.</p>
+      </div>
+      <div>
+        <h3>You lead a project</h3>
+        <p>See what the agents did and why, from the first request to the merge.</p>
+      </div>
+      <div>
+        <h3>You watch the bill</h3>
+        <p>A stronger model plans, and cheaper ones do the work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section install" id="install">
+    <div class="wrap">
+      <div class="install-box">
+        <h2>Try the early version</h2>
+        <p>Free, and it runs on your Claude subscription. tmb is before version 1.0, so this development build updates often and may break.</p>
+        <div class="os-switch" role="group" aria-label="Operating system">
+          <button type="button" data-os="unix" aria-pressed="true">macOS and Linux</button>
+          <button type="button" data-os="windows" aria-pressed="false">Windows</button>
+        </div>
+        <div class="command chosen" data-os="unix">
+          <p class="command-os">macOS and Linux</p>
+          <pre>curl -fsSL https://github.com/trustmybot/tmb-releases/releases/download/dev/install.sh | TMB_CHANNEL=dev sh</pre>
+        </div>
+        <div class="command" data-os="windows">
+          <p class="command-os">Windows, in PowerShell</p>
+          <pre>$env:TMB_CHANNEL = 'dev'; irm https://github.com/trustmybot/tmb-releases/releases/download/dev/install.ps1 | iex</pre>
+        </div>
+        <button type="button" class="btn" id="copy" aria-live="polite">Copy command</button>
+        <p>Then, inside your project:</p>
+        <pre class="init-command">tmb-dev init</pre>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer>
-  <div class="footer-info">
-    <p>TrustMyBot (TMB). MIT licensed.</p>
-    <nav>
-      <a href="https://github.com/trustmybot/tmb">GitHub</a>
-      <a href="https://github.com/trustmybot/plugin/blob/main/CHANGELOG.md">Changelog</a>
-      <a href="https://github.com/trustmybot/plugin/issues/new">Report an issue</a>
-    </nav>
+  <div class="wrap">
+    <p>Source available under FSL-1.1. Each release becomes Apache 2.0 after two years.</p>
+    <a href="https://github.com/trustmybot/tmb/issues">Report an issue</a>
+    <a href="https://github.com/trustmybot/plugin">Looking for the plugin?</a>
+    <span>The dashboard is a real screenshot with a local folder path removed. The verdicts are shortened from tmb’s record.</span>
   </div>
-  <button type="button" id="theme-toggle" aria-label="Switch to light theme">
-    <svg class="icon-sun" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
-    <svg class="icon-moon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
-  </button>
 </footer>
-
-<script>
-document.getElementById('install-btn').addEventListener('click', function () {
-  var btn = this;
-  var cmds = document.getElementById('install-cmds').textContent;
-  if (!navigator.clipboard) return;
-  navigator.clipboard.writeText(cmds).then(function () {
-    btn.textContent = 'Copied';
-    setTimeout(function () { btn.textContent = 'Install in Claude Code'; }, 2000);
-  }, function () {});
-});
-</script>
-<script>
-(function () {
-  var root = document.documentElement;
-  var hero = document.getElementById('hero-img');
-  var toggle = document.getElementById('theme-toggle');
-
-  function effectiveTheme() {
-    var set = root.getAttribute('data-theme');
-    if (set === 'light' || set === 'dark') return set;
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  }
-
-  function label(theme) {
-    toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-  }
-
-  toggle.addEventListener('click', function () {
-    var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    root.setAttribute('data-theme', next);
-    hero.setAttribute('src', 'hero-' + next + '.svg');
-    label(next);
-  });
-
-  var stored = root.getAttribute('data-theme');
-  if (stored === 'light' || stored === 'dark') hero.setAttribute('src', 'hero-' + stored + '.svg');
-  label(effectiveTheme());
-  if (window.matchMedia) {
-    var query = window.matchMedia('(prefers-color-scheme: light)');
-    var onChange = function () { label(effectiveTheme()); };
-    if (query.addEventListener) query.addEventListener('change', onChange);
-  }
-})();
-</script>
 </body>
 </html>

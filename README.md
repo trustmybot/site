@@ -1,26 +1,35 @@
 # TrustMyBot site
 
-Source of [trustmy.bot](https://trustmy.bot), served by GitHub Pages from `main` as is. Hand-written HTML, CSS and a little vanilla JS: no framework, no build step, no external requests.
+Source of [trustmy.bot](https://trustmy.bot), the home page of [tmb](https://github.com/trustmybot/tmb), served by GitHub Pages from `main` as is. Hand-written HTML, CSS and a little JavaScript: no framework, no build step, no external requests.
 
-The page is intentionally words-light: the animated hero carries the story, and the text is limited to the title, two buttons, the install commands and the footer.
+The page opens on a laptop. Scrolling moves the camera into a real task on tmb's dashboard, its checks, the review that failed it and the review that passed it. The problems tmb answers, a study result and the install commands follow.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The one-page site, including SEO meta tags, Open Graph tags, JSON-LD and the sun/moon theme toggle |
-| `style.css` | Styles: dark by default, light under `prefers-color-scheme: light`, overridden by `data-theme` on `<html>` |
-| `hero-auto.svg` | Animated hero that follows the system theme (dark by default); used until the first toggle and without JS |
-| `hero-dark.svg` | Animated hero, dark only; used after toggling to dark |
-| `hero-light.svg` | Animated hero, light only; used after toggling to light |
-| `og.png` | 1200x630 social preview, a frame cut from the hero video |
-| `favicon.svg` | Site icon |
+| `index.html` | The page: all its copy, the SEO and Open Graph tags, and the JSON-LD |
+| `style.css` | Styles for the page and `404.html`, light or dark with the system setting |
+| `main.js` | The scroll story, the operating system switch and the copy button |
+| `vendor/` | GSAP 3.13.0 and its ScrollTrigger plugin, unmodified from the `gsap` npm package |
+| `fonts/` | Inter variable, latin subset, from the `@fontsource-variable/inter` npm package, with its OFL licence |
+| `images/dashboard-task.webp` | The dashboard screenshot on the laptop, with a local folder path removed |
+| `og.png` | 1200x630 link preview: the page's headline and laptop |
+| `favicon.svg` | Site icon, the same mark as in the navigation |
 | `404.html` | Page served for unknown paths |
 | `robots.txt`, `sitemap.xml` | Crawler hints |
 | `CNAME` | Custom domain for GitHub Pages |
 
-## Theme
+## The scroll story
 
-The page follows the browser's light/dark setting and renders dark when the browser gives no preference. The sun/moon icon button in the footer, right of the links, shows the theme on screen (moon while dark, sun while light), flips to the other theme on click, and stores the choice in `localStorage` under `theme`; from then on the page no longer follows the system until that key is cleared. CSS picks the icon with the same rules as the palette, so it is correct before the script runs and without JS. A small script in `<head>` applies the stored choice before the stylesheet loads, so there is no flash of the wrong theme. The toggle also swaps the hero image, because an SVG in `<img>` only sees the system preference. If storage is blocked the toggle still works for the current page view; without JS the page follows the system.
+The `shots` table at the top of `main.js` is the one place for camera stops: where each rests in the scroll, what part of the laptop it frames and how far the dashboard has scrolled. Each shot pairs with the `.caption` at the same position in `index.html`.
 
-## Hero images
+- **Without JavaScript**, or when `main.js` does not load, the story is a plain column: the styles that pin it apply only under the `js` class on `<html>`.
+- **Without GSAP**, the scene follows the scroll position directly, with no smoothing.
+- **With reduced motion**, the scene steps between still frames.
+- **For screen readers**, the captions and verdicts are in reading order and stay available at every scroll position, because they are hidden with opacity only.
 
-`hero-auto.svg`, `hero-dark.svg` and `hero-light.svg` are generated in the private `tmb-brand` repo and copied here byte-identical from `hero/dist/`. Edit them there, then copy them over; do not edit them in this repo.
+Fonts are the system's first; Inter loads only where there is no Apple system font.
+
+## Updating
+
+- Change `og.png` when the headline or the laptop changes: it is a 1200x630 render of the page's first screen.
+- Set `lastmod` in `sitemap.xml` when the copy changes.
