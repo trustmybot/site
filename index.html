@@ -21,11 +21,16 @@
 <meta name="twitter:image" content="https://trustmy.bot/og.png">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+  // The zoom scene needs this much height; shorter screens keep the plain column.
+  const sceneFits = matchMedia('(min-height: 600px)');
+  document.documentElement.classList.add('js');
+  document.documentElement.classList.toggle('scene', sceneFits.matches);
+</script>
 <link rel="stylesheet" href="style.css">
 <script defer src="vendor/gsap.min.js"></script>
 <script defer src="vendor/ScrollTrigger.min.js"></script>
-<script defer src="main.js" onerror="document.documentElement.classList.remove('js')"></script>
+<script defer src="main.js" onerror="document.documentElement.classList.remove('js', 'scene')"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

@@ -22,7 +22,8 @@ The page opens on a laptop. Scrolling moves the camera into a real task on tmb's
 
 The `shots` table at the top of `main.js` is the one place for camera stops: where each rests in the scroll, what part of the laptop it frames and how far the dashboard has scrolled. Each shot pairs with the `.caption` at the same position in `index.html`.
 
-- **Without JavaScript**, or when `main.js` does not load, the story is a plain column: the styles that pin it apply only under the `js` class on `<html>`.
+- **Without JavaScript**, or when `main.js` does not load, the story is a plain column: the styles that pin it apply only under the `scene` class on `<html>`.
+- **On short screens**, such as a phone held sideways, the story is the same plain column. The height limit is `sceneFits`, set once in the head of `index.html`; `main.js` switches layouts when the screen crosses it.
 - **Without GSAP**, the scene follows the scroll position directly, with no smoothing.
 - **With reduced motion**, the scene steps between still frames.
 - **For screen readers**, the captions and verdicts are in reading order and stay available at every scroll position, because they are hidden with opacity only.

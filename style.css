@@ -60,6 +60,8 @@ a { color: inherit; text-underline-offset: 4px; }
   background: var(--action);
   color: #fff;
   font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
 }
@@ -85,7 +87,7 @@ nav .logo { gap: 9px; margin-right: auto; font-size: 17px; font-weight: 650; }
 nav .btn { min-height: 34px; padding: 0 15px; font-size: 14px; }
 nav .btn:hover { text-decoration: none; }
 
-/* Story: a plain column by default, a pinned scene under .js */
+/* Story: a plain column by default, a pinned scene under .scene */
 
 .stage { padding: calc(var(--nav-height) + 48px) 16px 24px; }
 
@@ -143,11 +145,11 @@ nav .btn:hover { text-decoration: none; }
 .passed { background: #e3f4e8; }
 .passed b { color: #14692f; }
 
-html:not(.js) :is(.laptop-base, .marker, .scroll-hint) { display: none; }
+html:not(.scene) :is(.laptop-base, .marker, .scroll-hint) { display: none; }
 
-.js #story { height: 820vh; }
+.scene #story { height: 820vh; }
 
-.js .stage {
+.scene .stage {
   position: sticky;
   top: 0;
   display: grid;
@@ -159,11 +161,11 @@ html:not(.js) :is(.laptop-base, .marker, .scroll-hint) { display: none; }
 }
 
 /* Hidden with opacity, not visibility, so screen readers get the whole story at any scroll position. */
-.js :is(.caption, .verdict) { position: absolute; z-index: 2; opacity: 0; pointer-events: none; }
-.js .caption { grid-area: 1 / 1 / 2 / 2; inset: 0; padding: 8px 20px; }
-.js .caption:first-child { opacity: 1; }
+.scene :is(.caption, .verdict) { position: absolute; z-index: 2; opacity: 0; pointer-events: none; }
+.scene .caption { grid-area: 1 / 1 / 2 / 2; inset: 0; padding: 8px 20px; }
+.scene .caption:first-child { opacity: 1; }
 
-.js .camera {
+.scene .camera {
   position: relative;
   grid-area: 2 / 1 / 3 / 2;
   overflow: hidden;
@@ -171,7 +173,7 @@ html:not(.js) :is(.laptop-base, .marker, .scroll-hint) { display: none; }
   mask-image: linear-gradient(transparent, #000 36px);
 }
 
-.js .laptop {
+.scene .laptop {
   position: absolute;
   left: 0;
   top: 0;
@@ -181,7 +183,7 @@ html:not(.js) :is(.laptop-base, .marker, .scroll-hint) { display: none; }
   transform-origin: 0 0;
 }
 
-.js .laptop-lid {
+.scene .laptop-lid {
   position: absolute;
   left: 122px;
   top: 0;
@@ -213,7 +215,7 @@ html:not(.js) :is(.laptop-base, .marker, .scroll-hint) { display: none; }
   background: #95979c;
 }
 
-.js .screen {
+.scene .screen {
   position: absolute;
   left: 18px;
   top: 18px;
@@ -225,7 +227,7 @@ html:not(.js) :is(.laptop-base, .marker, .scroll-hint) { display: none; }
   border-radius: 13px 13px 2px 2px;
 }
 
-.js .dashboard { position: absolute; inset: 0 0 auto; height: 1696px; }
+.scene .dashboard { position: absolute; inset: 0 0 auto; height: 1696px; }
 
 .marker {
   position: absolute;
@@ -241,7 +243,7 @@ html:not(.js) :is(.laptop-base, .marker, .scroll-hint) { display: none; }
   transform-origin: 0 50%;
 }
 
-.js .verdict {
+.scene .verdict {
   grid-area: 2 / 1 / 3 / 2;
   left: 50%;
   top: 46%;
@@ -344,6 +346,8 @@ html:not(.js) :is(.laptop-base, .marker, .scroll-hint) { display: none; }
   background: none;
   color: inherit;
   font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
 }
 

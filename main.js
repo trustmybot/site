@@ -91,9 +91,8 @@
     draw();
   }
 
-  function animateWithGsap() {
-    gsap.registerPlugin(ScrollTrigger);
-    gsap.matchMedia().add({
+  function scrubStory() {
+    return gsap.matchMedia().add({
       reduced: '(prefers-reduced-motion: reduce)',
       full: '(prefers-reduced-motion: no-preference)',
     }, ({ conditions }) => {
@@ -108,25 +107,60 @@
           scrub: conditions.reduced ? true : .7,
         },
       });
-      if (conditions.full) {
-        gsap.fromTo('.proof', { clipPath: 'inset(6% 7% 6% 7% round 48px)' }, {
-          clipPath: 'inset(0% 0% 0% 0% round 0px)',
-          ease: 'none',
-          scrollTrigger: { trigger: '.proof', start: 'top 85%', end: 'top 15%', scrub: .5 },
-        });
-      }
     });
   }
 
-  if (window.gsap && window.ScrollTrigger) animateWithGsap();
-  else {
-    addEventListener('scroll', followScroll, { passive: true });
-    followScroll();
+  function revealProof() {
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo('.proof', { clipPath: 'inset(6% 7% 6% 7% round 48px)' }, {
+        clipPath: 'inset(0% 0% 0% 0% round 0px)',
+        ease: 'none',
+        scrollTrigger: { trigger: '.proof', start: 'top 85%', end: 'top 15%', scrub: .5 },
+      });
+    });
   }
 
-  new ResizeObserver(draw).observe(camera);
-  reducedMotion.addEventListener('change', draw);
-  draw();
+  const hasGsap = Boolean(window.gsap && window.ScrollTrigger);
+
+  function startScene() {
+    const listeners = new AbortController();
+    const { signal } = listeners;
+    const resizeObserver = new ResizeObserver(draw);
+    const storyMotion = hasGsap ? scrubStory() : null;
+
+    if (!hasGsap) {
+      addEventListener('scroll', followScroll, { passive: true, signal });
+      followScroll();
+    }
+    resizeObserver.observe(camera);
+    reducedMotion.addEventListener('change', draw, { signal });
+    draw();
+
+    return () => {
+      listeners.abort();
+      resizeObserver.disconnect();
+      storyMotion?.revert();
+      for (const element of [laptop, dashboard, marker, scrollHint, ...captions, ...verdicts.map(({ card }) => card)]) {
+        element.removeAttribute('style');
+      }
+    };
+  }
+
+  let stopScene = null;
+
+  function applyLayout() {
+    stopScene?.();
+    document.documentElement.classList.toggle('scene', sceneFits.matches);
+    stopScene = sceneFits.matches ? startScene() : null;
+    if (hasGsap) ScrollTrigger.refresh();
+  }
+
+  if (hasGsap) {
+    gsap.registerPlugin(ScrollTrigger);
+    revealProof();
+  }
+  applyLayout();
+  sceneFits.addEventListener('change', applyLayout);
 
   captions.forEach((caption, index) => caption.addEventListener('focusin', () => {
     if (caption.style.pointerEvents === 'none') scrollTo(0, story.offsetTop + shots[index].hold[0] * scrollRange());
