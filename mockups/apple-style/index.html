@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustMyBot website mockup</title>
+<meta name="claude:search" content="A mockup of the TrustMyBot home page in the style of a product launch page. Scrolling moves the camera from a laptop into the real tmb dashboard, to one task that passed all its checks, and then to the code review that found its mistake. Below are five coding-agent problems with tmb's answers, a study result and install commands.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#1d1d1f,#f5f5f7);--soft:light-dark(#62626a,#a1a1a8);--tile:light-dark(#f2f2f5,#1a1a1d);--act:#c2410c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,"SF Pro Text",Inter,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2,.big{font-weight:650;letter-spacing:-.028em;line-height:1.06;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,60px)}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #2f7cf6;outline-offset:3px}
+.w{max-width:1120px;margin:auto;padding-inline:clamp(18px,4vw,40px)}
+nav{position:fixed;z-index:9;inset:0 0 auto;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font-size:15px}
+nav .w{display:flex;align-items:center;gap:24px;height:52px}
+nav a{text-decoration:none;display:flex;align-items:center;min-height:44px}nav a:hover{text-decoration:underline}
+nav .logo{font-weight:650;font-size:17px;gap:9px;margin-right:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:0;border-radius:99px;background:var(--act);color:#fff;font:600 16px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn:hover{background:#9a3412;text-decoration:none}
+nav .btn{min-height:34px;padding:0 15px;font-size:14px}
+
+#zoom{height:820vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-rows:minmax(250px,36%) minmax(0,1fr);padding-top:52px}
+.caps{position:relative;z-index:2}
+.cap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 20px;opacity:0;visibility:hidden}
+.cap:first-child{opacity:1;visibility:visible}
+.cap h1,.cap .big{font-size:clamp(30px,5vw,62px);max-width:17ch}
+.cap .big{font-size:clamp(27px,3.9vw,48px);max-width:24ch}
+.cap p:not(.big){font-size:clamp(16px,1.6vw,20px);color:var(--soft);max-width:54ch;margin-top:12px;text-wrap:balance}
+.cap .btn{margin-top:16px}
+.cam{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 36px);mask-image:linear-gradient(transparent,#000 36px)}
+.mac{position:absolute;left:0;top:0;width:1560px;height:890px;transform-origin:0 0}
+.lid{position:absolute;left:122px;top:0;width:1316px;height:846px;background:#111113;border-radius:30px 30px 6px 6px;box-shadow:inset 0 0 0 2px #3c3c40}
+.base{position:absolute;left:0;top:842px;width:1560px;height:38px;background:linear-gradient(#e3e4e7,#a9abb0 75%,#7d7f84);border-radius:4px 4px 34px 34px}
+.base::after{content:"";position:absolute;left:665px;top:0;width:230px;height:13px;background:#95979c;border-radius:0 0 12px 12px}
+.ui{position:absolute;left:18px;top:18px;width:1280px;height:806px;background:#fff;border-radius:13px 13px 2px 2px;overflow:hidden}
+.page{position:absolute;inset:0 0 auto;height:1696px}
+.page img{display:block;width:1280px;height:1696px}
+.page i{position:absolute;left:76px;top:491px;width:297px;height:27px;border-radius:6px;background:#ff7a33;mix-blend-mode:multiply;opacity:.45;transform:scaleX(0);transform-origin:0 50%}
+.verdict{position:absolute;z-index:2;left:50%;top:46%;width:min(620px,calc(100% - 32px));border-radius:26px;padding:clamp(22px,4vw,38px);opacity:0;visibility:hidden;color:#1d1d1f}
+.verdict b{display:block;font-size:clamp(28px,3.4vw,42px);letter-spacing:-.028em;line-height:1.1;font-weight:650}
+.verdict blockquote{margin:14px 0 0;font-size:clamp(17px,1.7vw,21px);line-height:1.42}
+.verdict small{display:block;margin-top:20px;font-size:14px;color:#4a4a50}
+.no{background:#ffe9dc}.no b{color:#a8330a}.yes{background:#e3f4e8}.yes b{color:#14692f}
+.hint{position:absolute;z-index:3;bottom:10px;inset-inline:0;text-align:center;font-size:13px;color:var(--soft)}
+
+.sec{padding-block:clamp(72px,11vw,150px)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:clamp(32px,5vw,60px)}
+.tile{grid-column:span 2;background:var(--tile);border-radius:26px;padding:30px;display:flex;flex-direction:column;min-height:290px}
+.tile:nth-child(-n+2){grid-column:span 3;min-height:340px}
+.tile .q{font-size:17px;color:var(--soft)}
+.tile h3{font-size:clamp(25px,2.7vw,34px);line-height:1.1;letter-spacing:-.022em;font-weight:650;margin:6px 0 auto;text-wrap:balance}
+.tile:nth-child(n+3) h3{font-size:25px}
+.tile p:last-child{padding-top:24px}
+.proof{background:#000;color:#f5f5f7;text-align:center}
+.num{font-size:clamp(120px,27vw,330px);font-weight:700;letter-spacing:-.065em;line-height:.95;color:#ff7a33}
+.proof .big{font-size:clamp(26px,3.6vw,44px);max-width:24ch;margin:10px auto 22px}
+.proof p:not(.num,.big){max-width:58ch;margin:0 auto 14px;font-size:19px;color:#c9c9cf}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:48px}
+.who h3{font-size:23px;letter-spacing:-.015em;line-height:1.2;margin-bottom:8px}.who p{color:var(--soft)}
+.inst{background:var(--tile)}
+.inst .box{max-width:760px;margin:auto;text-align:center}.inst p{margin-top:16px;color:var(--soft)}
+.os{display:inline-flex;gap:4px;margin:32px 0 14px;padding:4px;border-radius:99px;background:var(--bg)}
+.os button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;color:inherit;font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
+.os button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+pre{margin:0 0 16px;text-align:left;background:#1d1d1f;color:#f5f5f7;padding:22px;border-radius:16px;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{padding-block:34px;font-size:14px;color:var(--soft)}footer .w{display:flex;flex-wrap:wrap;gap:10px 26px}footer p{margin-right:auto}
+@media(max-width:760px){nav .x{display:none}.tile,.tile:nth-child(-n+2){grid-column:1/-1;min-height:230px}.who{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<nav><div class="w"><a class="logo" href="#zoom"><svg width="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1d1d1f"/><path d="M8 8h16v4h-6v14h-4V12H8z" fill="#ff7a33"/></svg>TrustMyBot</a><a class="x" href="#problems">Why tmb</a><a class="x" href="#proof">Research</a><a class="x" href="https://github.com/trustmybot/tmb">GitHub</a><a class="btn" href="#install">Install</a></div></nav>
+
+<main>
+<section id="zoom" aria-label="How tmb caught a real mistake"><div class="pin">
+ <div class="caps">
+  <div class="cap"><h1>Coding agents you can trust with real work</h1><p>tmb works beside Claude Code. It plans, checks and reviews every change its agents make.</p></div>
+  <div class="cap"><p class="big">Let’s look inside a real change</p><p>tmb’s agents made this one to tmb itself. This is tmb’s own dashboard.</p></div>
+  <div class="cap"><p class="big">The job: shorten the planner’s instructions</p><p>An agent did the work and the task was marked done.</p></div>
+  <div class="cap"><p class="big">The plan: move rules, never drop one</p><p>Every task starts from a written spec like this.</p></div>
+  <div class="cap"><p class="big">All seven checks passed</p><p>It would be easy to stop here and merge.</p></div>
+  <div class="cap"><p class="big">It was still wrong</p><p>A separate reviewer, which didn’t write the change, compared it with the plan.</p></div>
+  <div class="cap"><p class="big">Fixed, reviewed again, passed</p><p>The second verdict came 91 seconds after the first. <a href="https://github.com/trustmybot/tmb/pull/745">See the merged pull request</a></p></div>
+ </div>
+ <div class="cam"><div class="mac"><div class="base"></div><div class="lid"><div class="ui"><div class="page"><img src="task.png" alt="The tmb dashboard showing the task “Trim the planner role back under its size budget”: its spec, and seven check runs that all passed."><i></i></div></div></div></div>
+  <div class="verdict no"><b>Review failed</b><blockquote>“The rule to answer in the Human’s language is gone, and it was not moved anywhere.”</blockquote><blockquote>Someone who writes in Chinese could have been answered in English.</blockquote><small>The reviewer, on commit a20c999</small></div>
+  <div class="verdict yes"><b>Review passed</b><blockquote>The rule is back: “Answer first, in the Human’s language.”</blockquote><small>The reviewer, on commit eaf6ea3</small></div>
+ </div>
+ <p class="hint" id="hint">Scroll to look closer</p>
+</div></section>
+
+<section class="sec w" id="problems"><h2>Agents are fast. Trusting them is the hard part.</h2><div class="grid" id="grid"></div></section>
+
+<section class="proof sec" id="proof"><div class="w"><p class="num">45%</p><p class="big">of wrong patches got past the best AI reviewer setting we tested</p><p>Those patches had already passed the benchmark’s tests. So tmb never relies on one gate: your project’s checks run first, a separate reviewer judges the change, and you decide what merges.</p><p><a href="https://arxiv.org/abs/2611.33639">Read the study</a></p></div></section>
+
+<section class="sec w"><h2>Made for people who ship with Claude Code</h2><div class="who"><div><h3>You use it every day</h3><p>Hand over bigger tasks without checking every line yourself.</p></div><div><h3>You lead a project</h3><p>See what the agents did and why, from the first request to the merge.</p></div><div><h3>You watch the bill</h3><p>A stronger model plans, and cheaper ones do the work.</p></div></div></section>
+
+<section class="inst sec" id="install"><div class="w"><div class="box"><h2>Try the early version</h2><p>Free, and it runs on your Claude subscription. tmb is before version 1.0, so this development build updates often and may break.</p>
+<div class="os" role="group" aria-label="Operating system"><button data-o="sh" aria-pressed="true">macOS and Linux</button><button data-o="ps" aria-pressed="false">Windows</button></div>
+<pre id="cmd"></pre><button class="btn" id="copy">Copy command</button><p>Then, inside your project:</p><pre style="margin-top:12px">tmb-dev init</pre></div></div></section>
+</main>
+<footer><div class="w"><p>Source available under FSL-1.1. Each release becomes Apache 2.0 after two years.</p><a href="https://github.com/trustmybot/tmb/issues">Report an issue</a><a href="https://github.com/trustmybot/plugin">Looking for the plugin?</a><span>Mockup. The dashboard is a real screenshot with a local folder path removed. The verdicts come from tmb’s record, shortened.</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script>{
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+$('#grid').innerHTML=[
+['It says “done”, and it’s broken','Your own checks decide','A task can’t close until your project’s checks pass. Then a reviewer that didn’t write the code judges it.'],
+['It forgets what you decided','Every decision is kept','Decisions, tasks and reviews stay on record on your machine. A new session picks up where the last one stopped.'],
+['It wanders off the task','Every task has a spec','It names the files in scope, and tmb flags anything changed outside them.'],
+['You can’t tell what it did','One trail, request to merge','See what was asked, what was checked and what the reviewer said.'],
+['It burns through tokens','Less reading, cheaper workers','A map of your code points agents to what they need.']
+].map(t=>`<div class="tile"><p class="q">${t[0]}</p><h3>${t[1]}</h3><p>${t[2]}</p></div>`).join('');
+
+// Each shot: where it holds (from, to), the part of the laptop it frames [x, y, w, h], and how far the page inside has scrolled.
+const shots=[[0,.03,[0,-50,1560,1010],0],[.13,.18,[130,8,1300,826],0],[.28,.34,[146,150,700,170],0],[.44,.51,[206,400,350,230],0],[.61,.69,[150,30,480,350],-700],[.78,.86,[150,30,480,350],-700],[.93,1,[150,30,480,350],-700]];
+const zone=$('#zoom'),cam=$('.cam'),mac=$('.mac'),page=$('.page'),caps=all('.cap'),still=matchMedia('(prefers-reduced-motion:reduce)');
+const clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
+const view={p:0};
+function draw(){
+ const p=view.p,W=cam.clientWidth,H=cam.clientHeight;
+ const pose=r=>{const s=Math.min(W*.94/r[2],H*.94/r[3],2);return{s,x:r[0]+r[2]/2,y:r[1]+r[3]/2}};
+ let i=0;while(i<shots.length-1&&p>=shots[i+1][0])i++;
+ const a=shots[i],b=shots[Math.min(i+1,shots.length-1)];
+ let t=b===a||p<=a[1]?0:(p-a[1])/(b[0]-a[1]);if(still.matches)t=t<.5?0:1;
+ const e=ease(t),A=pose(a[2]),B=pose(b[2]),s=Math.exp(mix(Math.log(A.s),Math.log(B.s),e));
+ const k=Math.abs(B.s-A.s)<.001?e:(1/A.s-1/s)/(1/A.s-1/B.s),x=mix(A.x,B.x,k),y=mix(A.y,B.y,k);
+ mac.style.transform=`translate(${W/2-x*s}px,${H/2-y*s}px) scale(${s})`;
+ page.style.transform=`translateY(${mix(a[3],b[3],e)}px)`;
+ const at=n=>i===n?1-e:i+1===n?e:0;
+ $('.page i').style.transform=`scaleX(${at(3)})`;
+ mac.style.opacity=1-.88*clamp(at(5)+at(6));
+ [['.no',5],['.yes',6]].forEach(([q,n])=>{const v=clamp(at(n)*2-1),el=$(q);el.style.opacity=v;el.style.visibility=v>.02?'visible':'hidden';el.style.transform=`translate(-50%,-50%) scale(${mix(.9,1,v)})`});
+ const now=t<.5?i:Math.min(i+1,shots.length-1),o=b===a?1:clamp(Math.abs(t-.5)*5);
+ caps.forEach((c,n)=>{const v=n===now?o:0;c.style.opacity=v;c.style.visibility=v>.02?'visible':'hidden'});
+ $('#hint').style.opacity=p<.02?1:0;
+}
+const ro=new ResizeObserver(draw);ro.observe(cam);
+if(window.gsap&&window.ScrollTrigger){
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.to(view,{p:1,ease:'none',onUpdate:draw,scrollTrigger:{trigger:zone,start:'top top',end:'bottom bottom',scrub:still.matches?true:.7}});
+ if(!still.matches)gsap.fromTo('.proof',{clipPath:'inset(6% 7% 6% 7% round 48px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:'.proof',start:'top 85%',end:'top 15%',scrub:.5}});
+}else addEventListener('scroll',()=>{view.p=clamp(-zone.getBoundingClientRect().top/(zone.offsetHeight-innerHeight));draw()},{passive:true});
+draw();
+
+const base='https://github.com/trustmybot/tmb-releases/releases/download/dev/install.';
+const cmds={sh:`curl -fsSL ${base}sh | TMB_CHANNEL=dev sh`,ps:`$env:TMB_CHANNEL = 'dev'; irm ${base}ps1 | iex`};
+$('#cmd').textContent=cmds.sh;
+all('.os button').forEach(b=>b.addEventListener('click',()=>{all('.os button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#cmd').textContent=cmds[b.dataset.o]}));
+$('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('#cmd').textContent);e.target.textContent='Copied'}catch{e.target.textContent='Select the text to copy'}setTimeout(()=>e.target.textContent='Copy command',1800)});
+}</script></body></html>
